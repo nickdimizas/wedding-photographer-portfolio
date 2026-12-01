@@ -21,6 +21,7 @@
   "homepage": "https://github.com/nickdimizas/wedding-photographer-portfolio#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.4",
-    "tailwindcss": "^4.2.4"
+    "tailwindcss": "^4.2.4",
+    "wrangler": "^4.170.0"
   }
 }
