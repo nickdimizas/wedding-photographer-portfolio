@@ -562,6 +562,39 @@
                 ></span>
               </div>
 
+              <div class="flex flex-col form-control relative pb-5">
+                <div class="flex items-start gap-3">
+                  <input
+                    id="consent"
+                    name="privacy_consent"
+                    value="Accepted"
+                    type="checkbox"
+                    required
+                    aria-required="true"
+                    class="mt-0.5 h-4 w-4 shrink-0 accent-accent focus-visible:ring-2 focus-visible:ring-accent"
+                  />
+                  <label
+                    for="consent"
+                    class="text-xs font-sans text-secondary leading-relaxed"
+                  >
+                    I have read and agree to the
+                    <a
+                      href="/privacy/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline hover:text-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >Privacy Policy</a
+                    >.
+                    <span class="text-accent font-bold ml-1" aria-hidden="true"
+                      >*</span
+                    >
+                  </label>
+                </div>
+                <span
+                  class="error-msg absolute bottom-0 left-0 text-[11px] font-sans text-red-500 mt-1 max-h-0 opacity-0 transition-all duration-300 ease-in-out overflow-hidden"
+                ></span>
+              </div>
+
               <button
                 id="contact-submit-btn"
                 type="submit"

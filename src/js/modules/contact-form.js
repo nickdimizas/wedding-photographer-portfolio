@@ -91,6 +91,19 @@ export function initContactForm() {
       return true;
     }
 
+    // Checkboxes: validate the checked state ("on" is always truthy)
+    if (inputElement.type === "checkbox") {
+      if (inputElement.hasAttribute("required") && !inputElement.checked) {
+        showError(
+          inputElement,
+          "Please accept the Privacy Policy to send your message.",
+        );
+        return false;
+      }
+      clearError(inputElement);
+      return true;
+    }
+
     const value = inputElement.value.trim();
 
     if (inputElement.hasAttribute("required") && !value) {
