@@ -203,7 +203,7 @@
           </h1>
 
           <p
-            class="font-sans text-[11px] text-secondary/60 uppercase tracking-widest mt-2"
+            class="font-sans text-[11px] text-secondary uppercase tracking-widest mt-2"
           >
             Athens, Greece
           </p>
@@ -213,10 +213,8 @@
           <p
             class="font-sans text-sm md:text-base text-secondary leading-relaxed max-w-xl"
           >
-            An intimate visual journal capturing honest glances, natural light,
-            and the raw poetry of human connection. Documenting the day
-            gracefully as it unfolds, focusing on authentic stories and timeless
-            memories.
+            The wedding of Chara and Vaggelis in Athens, Greece. Select any
+            photo to view it full screen.
           </p>
         </div>
       </section>
@@ -457,6 +455,7 @@
       <!-- Lightbox Dialog Window for largescreen preview-->
       <dialog
         id="lightbox-dialog"
+        aria-label="Photo gallery preview"
         class="fixed inset-0 w-screen h-screen bg-black/95 p-0 m-0 max-w-none max-h-none justify-center items-center overflow-hidden outline-none open:flex hidden z-[100] cursor-zoom-out"
       >
         <!-- Close largecreen preview button-->
@@ -476,6 +475,52 @@
               stroke-linecap="round"
               stroke-linejoin="round"
               d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <!-- Previous photo button -->
+        <button
+          id="lightbox-prev-btn"
+          type="button"
+          class="absolute bottom-6 left-6 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:left-8 z-10 p-3 text-white/70 hover:text-white bg-white/5 hover:bg-white/10 rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          aria-label="Previous photo"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            stroke-width="1.2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+        </button>
+
+        <!-- Next photo button -->
+        <button
+          id="lightbox-next-btn"
+          type="button"
+          class="absolute bottom-6 right-6 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-8 z-10 p-3 text-white/70 hover:text-white bg-white/5 hover:bg-white/10 rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          aria-label="Next photo"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            stroke-width="1.2"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 5l7 7-7 7"
             />
           </svg>
         </button>
@@ -601,7 +646,7 @@
 
         <!-- Copyright and legals -->
         <div
-          class="text-center font-sans text-[10px] tracking-widesttext-secondary uppercase -mt-2"
+          class="text-center font-sans text-[10px] tracking-widest text-secondary uppercase -mt-2"
         >
           <p>
             © <span id="footer-year">2026</span> Stratos Zografos. All rights
