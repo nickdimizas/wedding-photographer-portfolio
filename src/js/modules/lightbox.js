@@ -11,20 +11,58 @@
 export function initLightbox() {
   const dialog = document.querySelector("#lightbox-dialog");
   const closeBtn = document.querySelector("#lightbox-close-btn");
+  const prevBtn = document.querySelector("#lightbox-prev-btn");
+  const nextBtn = document.querySelector("#lightbox-next-btn");
   const targetImg = document.querySelector("#lightbox-target-img");
   const triggers = document.querySelectorAll("[data-lightbox-src]");
 
-  if (!dialog || !closeBtn || !targetImg || triggers.length === 0) return;
+  if (
+    !dialog ||
+    !closeBtn ||
+    !prevBtn ||
+    !nextBtn ||
+    !targetImg ||
+    triggers.length === 0
+  )
+    return;
+
+  // Position of the photo currently shown (index inside `triggers`)
+  let currentIndex = 0;
+
+  // With a single photo there is nothing to navigate to
+  if (triggers.length < 2) {
+    prevBtn.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+  }
+
+  /**
+   * Shows the photo at the given position. Wraps around at both ends.
+   * @param {number} index - Position of the photo inside `triggers`.
+   */
+  function showPhoto(index) {
+    currentIndex = (index + triggers.length) % triggers.length;
+    const trigger = triggers[currentIndex];
+
+    targetImg.src = trigger.getAttribute("data-lightbox-src");
+    targetImg.alt = trigger.querySelector("img")?.alt || "";
+
+    // Preload the neighbours so next/previous appear instantly
+    [currentIndex - 1, currentIndex + 1].forEach((i) => {
+      const neighbour = triggers[(i + triggers.length) % triggers.length];
+      const src = neighbour.getAttribute("data-lightbox-src");
+      if (src) {
+        const preloader = new Image();
+        preloader.src = src;
+      }
+    });
+  }
 
   /**
    * Opens the Lightbox dialog window overlay.
-   * @param {string} hiResSrc - File path string for the high-resolution picture asset.
-   * @param {string} altText - Accessibility alternate text metadata.
+   * @param {number} index - Position of the clicked photo inside `triggers`.
    */
-  function openLightbox(hiResSrc, altText) {
-    targetImg.src = hiResSrc;
-    targetImg.alt = altText;
-
+  function openLightbox(index) {
+    showPhoto(index);
     dialog.classList.remove("hidden");
     dialog.showModal();
     document.body.classList.add("overflow-hidden");
@@ -52,21 +90,21 @@ export function initLightbox() {
     dialog.classList.add("hidden");
     document.body.classList.remove("overflow-hidden");
 
+    // Return focus to the photo the user was last viewing
+    triggers[currentIndex].focus();
+
     targetImg.removeAttribute("src");
     targetImg.alt = "";
   }
 
   // --- Event Bindings ---
-  triggers.forEach((btnTrigger) => {
-    btnTrigger.addEventListener("click", () => {
-      const hiResPath = btnTrigger.getAttribute("data-lightbox-src");
-      const innerImgAlt = btnTrigger.querySelector("img")?.alt || "";
-
-      openLightbox(hiResPath, innerImgAlt);
-    });
+  triggers.forEach((btnTrigger, index) => {
+    btnTrigger.addEventListener("click", () => openLightbox(index));
   });
 
   closeBtn.addEventListener("click", closeLightbox);
+  prevBtn.addEventListener("click", () => showPhoto(currentIndex - 1));
+  nextBtn.addEventListener("click", () => showPhoto(currentIndex + 1));
 
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) {
@@ -78,4 +116,44 @@ export function initLightbox() {
     event.preventDefault();
     closeLightbox();
   });
+
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
+    if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+  });
+
+  // Touch: horizontal swipe changes photo
+  const SWIPE_THRESHOLD = 50; // minimum horizontal distance in px
+  let swipeStart = null;
+
+  dialog.addEventListener(
+    "touchstart",
+    (event) => {
+      // Ignore multi-finger gestures such as pinch-zoom
+      swipeStart =
+        event.touches.length === 1
+          ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+          : null;
+    },
+    { passive: true },
+  );
+
+  dialog.addEventListener(
+    "touchend",
+    (event) => {
+      if (!swipeStart) return;
+
+      const deltaX = event.changedTouches[0].clientX - swipeStart.x;
+      const deltaY = event.changedTouches[0].clientY - swipeStart.y;
+      swipeStart = null;
+
+      // Must be long enough and clearly more horizontal than vertical
+      if (Math.abs(deltaX) < SWIPE_THRESHOLD) return;
+      if (Math.abs(deltaX) < Math.abs(deltaY) * 1.5) return;
+
+      // Finger moves left = next photo, right = previous photo
+      showPhoto(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+    },
+    { passive: true },
+  );
 }
